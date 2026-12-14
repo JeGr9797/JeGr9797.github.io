@@ -1,15 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>José Emmanuel Gómez-Rocha</title>
   <meta name="description" content="PhD candidate and lecturer at Tecnológico de Monterrey. Operations research, mathematical programming, bilevel optimization, location-routing, and interpretable machine learning." />
+
+  <!-- Social preview (LinkedIn, WhatsApp, X, Slack) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="José Emmanuel Gómez-Rocha" />
+  <meta property="og:description" content="PhD candidate and lecturer at Tecnológico de Monterrey. Operations research and mathematical programming." />
+  <meta property="og:url" content="https://jegr9797.github.io/" />
+  <meta property="og:image" content="https://jegr9797.github.io/assets/images/JEGR_pic4.jpeg" />
+  <meta property="og:image:alt" content="José Emmanuel Gómez-Rocha" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="profile:first_name" content="José Emmanuel" />
+  <meta property="profile:last_name" content="Gómez-Rocha" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="José Emmanuel Gómez-Rocha" />
+  <meta name="twitter:description" content="PhD candidate and lecturer at Tecnológico de Monterrey. Operations research and mathematical programming." />
+  <meta name="twitter:image" content="https://jegr9797.github.io/assets/images/JEGR_pic4.jpeg" />
+  <link rel="canonical" href="https://jegr9797.github.io/" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- New components (stats, topic blocks, filters, course cards, timeline). Can be moved to css/style.css. -->
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .stat { border: 1px solid rgba(255,255,255,.10); border-radius: 14px; padding: 12px 14px; background: rgba(255,255,255,.03); }
+    .stat__num { font-size: 28px; font-weight: 700; line-height: 1.1; color: #fff; }
+    .stat__label { font-size: 12px; opacity: .7; margin-top: 4px; }
+
+    .topic { position: relative; overflow: hidden; }
+    .topic h3 { margin-top: 0; }
+    .topic__formula { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(124,58,237,.10); border: 1px solid rgba(124,58,237,.25); overflow-x: auto; font-size: 14px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: inherit; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); }
+    .filter.is-active { background: linear-gradient(135deg, #7c3aed, #6d28d9); border-color: transparent; color: #fff; }
+    .pub[hidden] { display: none; }
+    .pub__type { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; background: rgba(34,197,94,.12); color: #86efac; vertical-align: middle; }
+    .pubs { display: grid; gap: 10px; }
+
+    .course__code { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+    .course__level { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 999px; background: rgba(124,58,237,.12); margin-top: 6px; }
+
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid rgba(124,58,237,.45); }
+    .timeline li { position: relative; padding: 0 0 14px 10px; }
+    .timeline li::before { content: ""; position: absolute; left: -25px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.25); }
+    .timeline__when { font-size: 12px; font-weight: 600; opacity: .7; }
+    .timeline__what { font-weight: 600; }
+
+    @media (max-width: 980px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
 </head>
 
 <body>
@@ -18,12 +66,12 @@
       <a class="brand" href="#top">JEGR</a>
 
       <nav class="nav">
-        <a href="#about">About me</a>
-        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#talks">Talks</a>
+        <a href="#publications">Publications</a>
         <a href="#teaching">Teaching</a>
-        <a href="#news">News</a>
+        <a href="#career">Career</a>
+        <a href="#projects">Projects</a>
         <a href="#collaborators">Collaborators</a>
         <a href="#contact">Contact</a>
         <a class="nav__pill" href="blog.html">Blog</a>
@@ -49,11 +97,18 @@
           </div>
 
           <div class="badges">
-            <span class="badge">Last-Mile Logistics</span>
-            <span class="badge">Supply Chains</span>
+            <span class="badge">Location &amp; Routing</span>
             <span class="badge">Bilevel Optimization</span>
+            <span class="badge">Stochastic Programming</span>
             <span class="badge">Large-Scale Optimization</span>
             <span class="badge">Interpretable ML</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="stat__num">6</div><div class="stat__label">Peer-reviewed publications</div></div>
+            <div class="stat"><div class="stat__num">2</div><div class="stat__label">National best-thesis awards (SMIO)</div></div>
+            <div class="stat"><div class="stat__num">8</div><div class="stat__label">International conference talks</div></div>
+            <div class="stat"><div class="stat__num">3</div><div class="stat__label">Undergraduate courses taught</div></div>
           </div>
         </div>
 
@@ -86,7 +141,7 @@
             Hi, stalker. I’m Emmanuel, a PhD candidate in Engineering Sciences at Tecnológico de Monterrey (expected 2027), where I have also been teaching since 2022. My research focuses on operations research, particularly mathematical programming and, to a lesser extent, heuristics.
           </p>
           <p>
-            I have twice received the award for Best Operations Research Thesis in Mexico from the Mexican Society of Operations Research (SMIO), at the undergraduate (2021) and master’s (2024) levels. My research has been published in journals such as <em>Annals of Operations Research</em>, <em>Computers &amp; Operations Research</em>, <em>International Transactions in Operational Research</em>, and <em>Expert Systems with Applications</em>. I serve as a reviewer for <em>Computers &amp; Operations Research</em>, <em>Computers &amp; Industrial Engineering</em>, and <em>International Transactions in Operational Research</em>.
+            I have twice received the award for Best Operations Research Thesis in Mexico from the Mexican Society of Operations Research (SMIO), at the undergraduate (2021) and master’s (2024) levels. My research has been published in journals such as <em>Annals of Operations Research</em>, <em>Computers &amp; Operations Research</em>, <em>International Transactions in Operational Research</em>, and <em>Expert Systems with Applications</em>.
           </p>
           <p>
             Recently, I’ve been exploring machine learning, although my true passion remains mathematical modeling, because apparently choosing variables and constraints is a perfectly reasonable way to spend one’s life (I'm kidding).
@@ -94,6 +149,199 @@
           <p>
             I enjoy academia, but I have also tackled real-world problems across several industries, ranging from energy markets and course assignment at one of Mexico’s largest universities to workforce planning, public policy, and supply chain applications.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH TOPICS -->
+    <section id="research" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Research</h2>
+          <p class="muted">Main lines of work.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card topic">
+            <h3>Location and routing</h3>
+            <p>Facility location, location-routing, and last-mile distribution, including latency objectives, split deliveries, and customer delivery preferences. Exact formulations, decomposition methods, and metaheuristics.</p>
+            <div class="topic__formula">$$\min_{x,y}\ \sum_{j} f_j\,y_j + \sum_{i,j} c_{ij}\,x_{ij} \quad \text{s.t.}\quad x_{ij} \le y_j$$</div>
+          </article>
+
+          <article class="card topic">
+            <h3>Bilevel and sequential optimization</h3>
+            <p>Hierarchical decision problems where a leader anticipates the rational reaction of one or more followers, with applications in supply chains, network design, and machine learning.</p>
+            <div class="topic__formula">$$\min_{x\in X}\ F(x,y) \quad \text{s.t.}\quad y \in \arg\min_{y'\in Y(x)} f(x,y')$$</div>
+          </article>
+
+          <article class="card topic">
+            <h3>Optimization under uncertainty</h3>
+            <p>Two-stage stochastic programming and risk-averse models for production planning, capacitated facility location, and resource planning, solved with Benders decomposition and matheuristics.</p>
+            <div class="topic__formula">$$\min_{x\in X}\ c^\top x + \mathbb{E}_{\xi}\big[Q(x,\xi)\big]$$</div>
+          </article>
+
+          <article class="card topic">
+            <h3>Interpretable machine learning</h3>
+            <p>Mixed-integer formulations for sparse and interpretable classifiers, such as optimal classification trees and linear models with feature selection, balancing accuracy, interpretability, and scalability.</p>
+            <div class="topic__formula">$$\min_{w,b}\ \sum_{i} \ell\big(y_i,\, w^\top x_i + b\big) \quad \text{s.t.}\quad \|w\|_0 \le k$$</div>
+          </article>
+        </div>
+
+        <p class="muted" style="margin-top:14px">Code and benchmark instances for my papers are available on <a href="https://github.com/JeGr9797" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Publications</h2>
+          <p class="muted">Selected work. Full list on <a href="https://scholar.google.com/citations?user=n8v3xjEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+        </div>
+
+        <div class="card">
+          <div class="filters" role="tablist" aria-label="Filter publications">
+            <button class="filter is-active" data-filter="all">All</button>
+            <button class="filter" data-filter="journal">Journals</button>
+            <button class="filter" data-filter="conference">Conferences</button>
+            <button class="filter" data-filter="preprint">Preprints</button>
+          </div>
+
+          <div class="pubs">
+            <div class="pub" data-type="journal">
+              <div class="pub__title">Using Optimization and AI for Large-Scale Stochastic Resource Planning.</div>
+              <div class="pub__meta"><em>Annals of Operations Research</em> (in press), 2026 <span class="pub__type">Journal</span></div>
+              <a class="pub__link" href="https://doi.org/10.1007/s10479-026-07335-2" target="_blank" rel="noopener">DOI →</a>
+            </div>
+
+            <div class="pub" data-type="journal">
+              <div class="pub__title">Towards a trade-off of interpretability, accuracy and scalability: Enhanced formulations in linear classification models.</div>
+              <div class="pub__meta"><em>Computers &amp; Operations Research</em>, 2026 <span class="pub__type">Journal</span></div>
+              <a class="pub__link" href="https://www.sciencedirect.com/science/article/pii/S0305054826000298" target="_blank" rel="noopener">Publisher page →</a>
+            </div>
+
+            <div class="pub" data-type="journal">
+              <div class="pub__title">The latency location routing problem with split deliveries: Mathematical formulation and metaheuristic algorithm.</div>
+              <div class="pub__meta"><em>International Transactions in Operational Research</em>, 2026 <span class="pub__type">Journal</span></div>
+              <a class="pub__link" href="https://doi.org/10.1111/itor.13606" target="_blank" rel="noopener">DOI →</a>
+            </div>
+
+            <div class="pub" data-type="journal">
+              <div class="pub__title">An enhanced Benders decomposition method and a matheuristic algorithm for solving the stochastic capacitated facility location problem with shortages.</div>
+              <div class="pub__meta"><em>Expert Systems with Applications</em> 255, 124802, 2024 <span class="pub__type">Journal</span></div>
+              <a class="pub__link" href="https://www.sciencedirect.com/science/article/pii/S0957417424016695" target="_blank" rel="noopener">Publisher page →</a>
+            </div>
+
+            <div class="pub" data-type="journal">
+              <div class="pub__title">Improving aggregate production planning considering maximum inventory area and service level with demand uncertainty: A nearshoring context in Mexican companies.</div>
+              <div class="pub__meta"><em>Journal of Industrial and Production Engineering</em> 41(5), 2024 <span class="pub__type">Journal</span></div>
+              <a class="pub__link" href="https://doi.org/10.1080/21681015.2024.2332632" target="_blank" rel="noopener">DOI →</a>
+            </div>
+
+            <div class="pub" data-type="conference">
+              <div class="pub__title">Solving the Semivectorial Bilevel Hazmat Network Design Problem by a Deconstructive Heuristic Algorithm.</div>
+              <div class="pub__meta"><em>International Conference on Optimization and Learning (OLA)</em>, Springer, 2025 <span class="pub__type">Conference</span></div>
+              <a class="pub__link" href="https://doi.org/10.1007/978-3-032-13589-6_23" target="_blank" rel="noopener">DOI →</a>
+            </div>
+
+            <div class="pub" data-type="preprint">
+              <div class="pub__title">Handling Customer Preferences in Last-Mile Location-Routing: A Bilevel Optimization Approach.</div>
+              <div class="pub__meta"><em>arXiv</em>, 2026 <span class="pub__type">Preprint</span></div>
+              <a class="pub__link" href="https://arxiv.org/abs/2611.05230" target="_blank" rel="noopener">arXiv →</a>
+            </div>
+
+            <div class="pub" data-type="preprint">
+              <div class="pub__title">A Flexible Iterated Local Search for the Latency Location Routing Problem with Opening Costs and Split Deliveries.</div>
+              <div class="pub__meta"><em>SSRN</em>, 2026 <span class="pub__type">Preprint</span></div>
+              <a class="pub__link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7465386" target="_blank" rel="noopener">SSRN →</a>
+            </div>
+
+            <div class="pub" data-type="preprint">
+              <div class="pub__title">How much genetic gain is lost by rounding optimum contributions to whole matings? A one-generation upper bound for breeding programs of different size.</div>
+              <div class="pub__meta"><em>bioRxiv</em>, 2026 <span class="pub__type">Preprint</span></div>
+              <a class="pub__link" href="https://doi.org/10.64898/2026.12.03.770843" target="_blank" rel="noopener">bioRxiv →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Teaching and supervision</h2>
+          <p class="muted">Lecturer at Tecnológico de Monterrey since 2022.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="course__code">IN2009B</div>
+            <!-- <p>Course name</p> -->
+            <span class="course__level">Undergraduate</span>
+          </article>
+          <article class="card">
+            <div class="course__code">IN2042</div>
+            <!-- <p>Course name</p> -->
+            <span class="course__level">Undergraduate</span>
+          </article>
+          <article class="card">
+            <div class="course__code">IN1003B</div>
+            <!-- <p>Course name</p> -->
+            <span class="course__level">Undergraduate</span>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>Supervision</h3>
+          <ul class="list">
+            <li>Co-supervisor of one master’s thesis, Tecnológico de Monterrey.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER, AWARDS, SERVICE -->
+    <section id="career" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Career, awards, and service</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Education and positions</h3>
+            <ul class="timeline">
+              <li><div class="timeline__when">2023 – 2027 (expected)</div><div class="timeline__what">PhD in Engineering Sciences</div><div class="muted">Tecnológico de Monterrey. Supervisor: José-Fernando Camacho-Vallejo.</div></li>
+              <li><div class="timeline__when">July 2026</div><div class="timeline__what">Research stay</div><div class="muted">University of Sheffield, United Kingdom.</div></li>
+              <li><div class="timeline__when">2022 – present</div><div class="timeline__what">Lecturer</div><div class="muted">Tecnológico de Monterrey.</div></li>
+              <li><div class="timeline__when">Industry</div><div class="timeline__what">Operations research specialist and optimization consultant</div><div class="muted">Bravos Energía, Ariza de México, and other projects.</div></li>
+              <li><div class="timeline__when">2021 – 2023</div><div class="timeline__what">MSc in Engineering Sciences</div><div class="muted">Tecnológico de Monterrey.</div></li>
+              <li><div class="timeline__when">2016 – 2021</div><div class="timeline__what">BSc in Industrial Engineering</div><div class="muted">Universidad Autónoma del Estado de Hidalgo.</div></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Awards</h3>
+            <ul class="timeline">
+              <li><div class="timeline__when">2024</div><div class="timeline__what">Best Operations Research Master’s Thesis in Mexico</div><div class="muted">SMIO. <a href="https://conecta.tec.mx/es/noticias/hidalgo/institucion/logro-nacional-profesor-del-tec-hidalgo-gana-premio-la-mejor-tesis" target="_blank" rel="noopener">Conecta Tec →</a></div></li>
+              <li><div class="timeline__when">2021</div><div class="timeline__what">Best Operations Research Undergraduate Thesis in Mexico</div><div class="muted">SMIO and CIMAT. <a href="https://www.uaeh.edu.mx/historias_exito/semblanza.php?id=132" target="_blank" rel="noopener">UAEH →</a></div></li>
+              <li><div class="timeline__what">Special mention of undergraduate work</div><div class="muted">LINDO Systems.</div></li>
+            </ul>
+
+            <h3 style="margin-top:18px">Service</h3>
+            <ul class="list">
+              <li>Reviewer for <em>Computers &amp; Operations Research</em>, <em>Computers &amp; Industrial Engineering</em>, <em>International Transactions in Operational Research</em>, and <em>Knowledge-Based Systems</em>.</li>
+            </ul>
+
+            <h3 style="margin-top:18px">Selected talks</h3>
+            <ul class="list">
+              <li><strong>2026:</strong> IFORS 2026, CLAIO 2026, CSMIO 2026</li>
+              <li><strong>2025:</strong> EWGLA 2025, MIP Workshop South America 2025, CSMIO 2025</li>
+              <li><strong>2024:</strong> 2nd Copenhagen School of Stochastic Programming (invited speaker), EURO 2024, CLAIO/CSMIO 2024</li>
+              <li><strong>2023:</strong> IFORS 2023, CSMIO 2023</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -144,150 +392,6 @@
             </div>
             <a class="card__link" href="https://ariza.com.mx/" target="_blank" rel="noopener">About the company →</a>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research" class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Research</h2>
-          <p class="muted">Selected journal articles, conference papers, and preprints. Full list on <a href="https://scholar.google.com/citations?user=n8v3xjEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
-        </div>
-
-        <div class="card">
-          <h3>Journal articles</h3>
-          <div class="pubs">
-            <div class="pub">
-              <div class="pub__title">Using Optimization and AI for Large-Scale Stochastic Resource Planning.</div>
-              <div class="pub__meta"><em>Annals of Operations Research</em> (in press), 2026</div>
-              <a class="pub__link" href="https://doi.org/10.1007/s10479-026-07335-2" target="_blank" rel="noopener">DOI →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">Towards a trade-off of interpretability, accuracy and scalability: Enhanced formulations in linear classification models.</div>
-              <div class="pub__meta"><em>Computers &amp; Operations Research</em>, 2026</div>
-              <a class="pub__link" href="https://www.sciencedirect.com/science/article/pii/S0305054826000298" target="_blank" rel="noopener">Publisher page →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">The latency location routing problem with split deliveries: Mathematical formulation and metaheuristic algorithm.</div>
-              <div class="pub__meta"><em>International Transactions in Operational Research</em>, 2026</div>
-              <a class="pub__link" href="https://doi.org/10.1111/itor.13606" target="_blank" rel="noopener">DOI →</a>
-              <a class="pub__link" href="https://github.com/JeGr9797/The-Latency-Location-Routing-Problem-with-Split-Deliveries" target="_blank" rel="noopener">Code →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">An enhanced Benders decomposition method and a matheuristic algorithm for solving the stochastic capacitated facility location problem with shortages.</div>
-              <div class="pub__meta"><em>Expert Systems with Applications</em> 255, 124802, 2024</div>
-              <a class="pub__link" href="https://www.sciencedirect.com/science/article/pii/S0957417424016695" target="_blank" rel="noopener">Publisher page →</a>
-              <a class="pub__link" href="https://github.com/JeGr9797/Instances-SCFLPS" target="_blank" rel="noopener">Instances →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">Improving aggregate production planning considering maximum inventory area and service level with demand uncertainty: A nearshoring context in Mexican companies.</div>
-              <div class="pub__meta"><em>Journal of Industrial and Production Engineering</em> 41(5), 2024</div>
-              <a class="pub__link" href="https://doi.org/10.1080/21681015.2024.2332632" target="_blank" rel="noopener">DOI →</a>
-              <a class="pub__link" href="https://github.com/JeGr9797/Aggregate-Production-Planning-Nearshoring" target="_blank" rel="noopener">Code →</a>
-            </div>
-          </div>
-
-          <h3>Conference proceedings</h3>
-          <div class="pubs">
-            <div class="pub">
-              <div class="pub__title">Solving the Semivectorial Bilevel Hazmat Network Design Problem by a Deconstructive Heuristic Algorithm.</div>
-              <div class="pub__meta"><em>International Conference on Optimization and Learning (OLA)</em>, Springer, 2025</div>
-              <a class="pub__link" href="https://doi.org/10.1007/978-3-032-13589-6_23" target="_blank" rel="noopener">DOI →</a>
-            </div>
-          </div>
-
-          <h3>Preprints</h3>
-          <div class="pubs">
-            <div class="pub">
-              <div class="pub__title">Handling Customer Preferences in Last-Mile Location-Routing: A Bilevel Optimization Approach.</div>
-              <div class="pub__meta"><em>arXiv</em>, 2026</div>
-              <a class="pub__link" href="https://arxiv.org/abs/2611.05230" target="_blank" rel="noopener">arXiv →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">A Flexible Iterated Local Search for the Latency Location Routing Problem with Opening Costs and Split Deliveries.</div>
-              <div class="pub__meta"><em>SSRN</em>, 2026</div>
-              <a class="pub__link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7465386" target="_blank" rel="noopener">SSRN →</a>
-            </div>
-
-            <div class="pub">
-              <div class="pub__title">How much genetic gain is lost by rounding optimum contributions to whole matings? A one-generation upper bound for breeding programs of different size.</div>
-              <div class="pub__meta"><em>bioRxiv</em>, 2026</div>
-              <a class="pub__link" href="https://doi.org/10.64898/2026.12.03.770843" target="_blank" rel="noopener">bioRxiv →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TALKS -->
-    <section id="talks" class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Talks</h2>
-          <p class="muted">Selected conference presentations.</p>
-        </div>
-
-        <div class="card">
-          <ul class="list">
-            <li><strong>2026:</strong> IFORS 2026 (bilevel optimal classification trees; last-mile location-routing with delivery preferences), CLAIO 2026, CSMIO 2026</li>
-            <li><strong>2025:</strong> EWGLA 2025 and MIP Workshop South America 2025 (last-mile location-routing with delivery preferences), CSMIO 2025</li>
-            <li><strong>2024:</strong> 2nd Copenhagen School of Stochastic Programming (invited speaker), EURO 2024 Copenhagen, CLAIO/CSMIO 2024</li>
-            <li><strong>2023:</strong> IFORS 2023, CSMIO 2023 (production planning under uncertainty)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- TEACHING -->
-    <section id="teaching" class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Teaching</h2>
-          <p class="muted">Lecturer at Tecnológico de Monterrey since 2022.</p>
-        </div>
-
-        <div class="card">
-          <ul class="list">
-            <li>IN2009B — <a href="https://github.com/JeGr9797/IN2009B-course" target="_blank" rel="noopener">course materials on GitHub</a></li>
-            <!-- Add other courses here -->
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEWS -->
-    <section id="news" class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>News</h2>
-          <p class="muted">Awards and mentions.</p>
-        </div>
-
-        <div class="grid grid--3">
-          <div class="card">
-            <h3>Best Operations Research Thesis, Master’s Degree (SMIO, 2024)</h3>
-            <p class="muted">Conecta Tec</p>
-            <a class="card__link" href="https://conecta.tec.mx/es/noticias/hidalgo/institucion/logro-nacional-profesor-del-tec-hidalgo-gana-premio-la-mejor-tesis" target="_blank" rel="noopener">Read more →</a>
-          </div>
-
-          <div class="card">
-            <h3>Best Operations Research Thesis, Undergraduate Degree (SMIO, 2021)</h3>
-            <p class="muted">UAEH</p>
-            <a class="card__link" href="https://www.uaeh.edu.mx/historias_exito/semblanza.php?id=132" target="_blank" rel="noopener">Read more →</a>
-          </div>
-
-          <div class="card">
-            <h3>LINDO Systems special mention of my undergraduate work</h3>
-            <p class="muted">LINDO Systems</p>
-            <!-- Replace with the direct link to the mention if available -->
-          </div>
         </div>
       </div>
     </section>
@@ -371,13 +475,20 @@
     </footer>
   </main>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.getElementById('research'), {delimiters: [{left: '$$', right: '$$', display: true}]});"></script>
+
   <script>
+    // Collaboration network iframe height
     window.addEventListener("message", (event) => {
       const frame = document.getElementById("collaboration-network-frame");
       if (event.origin !== location.origin || event.source !== frame?.contentWindow || event.data?.type !== "collaboration-network-height") return;
       const height = Number(event.data.height);
       if (Number.isFinite(height) && height > 200 && height < 10000) frame.style.height = Math.ceil(height) + "px";
     });
+
+    // Smooth scrolling for anchors
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener("click", (e) => {
         const id = a.getAttribute("href");
@@ -386,6 +497,19 @@
         e.preventDefault();
         el.scrollIntoView({ behavior: "smooth" });
         history.pushState(null, "", id);
+      });
+    });
+
+    // Publication filters
+    const filterButtons = document.querySelectorAll(".filter");
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".pub").forEach(p => {
+          p.hidden = !(f === "all" || p.dataset.type === f);
+        });
       });
     });
   </script>
